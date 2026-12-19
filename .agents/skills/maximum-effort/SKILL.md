@@ -1,11 +1,17 @@
 ---
 name: maximum-effort
-description: Use when the user calls Maximum Effort to run the current task with the largest useful team of parallel agents. One orchestrator assigns roles, integrates the components, and verifies the complete result.
+description: Use when the user calls Maximum Effort for useful parallel work, or when checking the Codex weekly usage reset to offer the mode without enabling it. One orchestrator owns integration and verification.
 ---
 
 # Maximum Effort
 
 The main agent is the sole orchestrator. Own the user's goal, shared decisions, integration and final answer. If you received a worker assignment, complete only that assignment, return evidence to the orchestrator and do not spawn more agents.
+
+## Optional weekly reset watch
+
+A scheduled or explicit reset check is monitoring only; do not enter the execution flow. A skill cannot wake itself. Use the existing scheduled watch for regular checks; do not create a second watcher. For a read, run `python3 scripts/weekly_reset.py` relative to this skill. This uses Codex's read-only account rate-limit response, not a cached quota, a guessed weekly date, or the short-window usage timer. Do not sign in again, read credentials, reset quota, consume reset credits, or change settings for a watch.
+
+Only offer the mode when the helper confirms a genuine seven-day Codex reset about eight hours away (six to eight hours to allow for polling) and ordinary quota is still available. Give the verified local reset time and ask whether the user wants Maximum Effort for a specific task. Send at most one offer per verified reset timestamp; scope deduplication to the same signed-in account/watch. Stay quiet outside the window or if the read is unavailable. A reset is a time estimate, not a promise that usage is free or will recover. The user's affirmative reply must authorize a task, not app settings or a worker-limit increase; the normal Maximum Effort preflight still applies.
 
 ## Before starting the task
 
