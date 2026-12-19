@@ -1,0 +1,7 @@
+interface:
+  display_name: "Maximum Effort"
+  short_description: "Run parallel agents and verify their combined work"
+  default_prompt: "Use $maximum-effort to split the current task among as many independent agents as possible, then integrate and verify their work."
+
+policy:
+  allow_implicit_invocation: false
