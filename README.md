@@ -1,6 +1,6 @@
 # Maximum Effort
 
-Plan parallel agents in OpenAI Codex. Review the proposed team before work begins. One lead coordinates the subagents, combines their findings and checks the final result.
+Plan an agent swarm in OpenAI Codex. Review the proposed team before work begins. One lead coordinates the subagents, combines their findings and checks the final result.
 
 **Parallel runs can consume substantially more tokens.** You need a Codex environment with child-agent support.
 
@@ -19,7 +19,7 @@ Start a new Codex session in your project.
 
 ## Try a migration review
 
-> $maximum-effort Review a database migration without editing files. Split the work into independent checks. Show me the team before dispatch and keep the current worker limit.
+> $maximum-effort Take this database migration and swarm it. Have parallel agents check schema compatibility, data integrity and rollback without editing files. Show me the team before dispatch and keep the current worker limit.
 
 A possible split for that request is shown below.
 
